@@ -33,20 +33,28 @@
     </section>
 
     <section id="main-view" class="view">
-      <section class="monthly-card">
-        <div class="monthly-heading">
-          <div id="monthly-summary" role="button" tabindex="0" aria-label="Детализация месячной суммы">
-            <span class="muted">Всего в месяц</span>
-            <strong id="monthly-total">—</strong>
+      <div class="dashboard-hero">
+        <section class="monthly-card">
+          <div class="monthly-heading">
+            <div id="monthly-summary" role="button" tabindex="0" aria-label="Детализация месячной суммы">
+              <span class="muted">Всего в месяц</span>
+              <strong id="monthly-total">—</strong>
+            </div>
+            <div class="currency-switch" role="group" aria-label="Валюта общей суммы">
+              <button type="button" data-currency="RUB" class="selected">₽</button>
+              <button type="button" data-currency="USD">$</button>
+              <button type="button" data-currency="EUR">€</button>
+            </div>
           </div>
-          <div class="currency-switch" role="group" aria-label="Валюта общей суммы">
-            <button type="button" data-currency="RUB" class="selected">₽</button>
-            <button type="button" data-currency="USD">$</button>
-            <button type="button" data-currency="EUR">€</button>
-          </div>
-        </div>
-        <div class="rate-note"><strong id="offline-label" class="hidden">Офлайн</strong><span id="rate-note"></span></div>
-      </section>
+          <div class="rate-note"><strong id="offline-label" class="hidden">Офлайн</strong><span id="rate-note"></span></div>
+        </section>
+        <section class="desktop-stats-card" id="desktop-stats" role="button" tabindex="0" aria-label="Детализация месячной суммы">
+          <div class="desktop-stat"><span id="stat-remaining-label">До конца месяца</span><strong id="stat-remaining">—</strong></div>
+          <div class="desktop-stat"><span id="stat-yearly-label">В год</span><strong id="stat-yearly">—</strong></div>
+          <div class="desktop-stat"><span id="stat-daily-label">За день</span><strong id="stat-daily">—</strong></div>
+          <div class="desktop-stat"><span id="stat-count-label">Учтено подписок</span><strong id="stat-count">0</strong></div>
+        </section>
+      </div>
 
       <div id="sync-warning" class="hidden" role="status"></div>
       <div id="cloud-sync-warning" class="hidden" role="status"></div>

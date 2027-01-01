@@ -1,8 +1,13 @@
-/* Mobile defaults: hide desktop-only sidebar chrome and FAB label */
+/* Mobile defaults: hide desktop-only sidebar chrome, stats card, and FAB label */
 .sidebar-brand,
 .sidebar-footer,
-.fab-label {
+.fab-label,
+.desktop-stats-card {
   display: none;
+}
+
+.dashboard-hero {
+  display: contents;
 }
 
 /* Tablet & Desktop adaptive layout (keeps landscape smartphones <= 539px in mobile mode) */
@@ -32,8 +37,9 @@
   #update-bar {
     grid-column: 2;
     grid-row: 1;
-    margin: 16px 32px 0;
-    max-width: 1096px;
+    width: calc(100% - 64px);
+    max-width: 1480px;
+    margin: 16px auto 0;
   }
 
   .phone-shell > .topbar {
@@ -41,8 +47,9 @@
     grid-row: 2;
     padding: 24px 32px 14px;
     margin: 0;
+    margin-inline: auto;
     width: 100%;
-    max-width: 1160px;
+    max-width: 1544px;
   }
 
   .phone-shell > #search-row {
@@ -50,8 +57,9 @@
     grid-row: 3;
     padding: 0 32px 14px;
     margin: 0;
+    margin-inline: auto;
     width: 100%;
-    max-width: 1160px;
+    max-width: 1544px;
   }
 
   #clear-search {
@@ -83,15 +91,30 @@
   }
 
   #main-view > *,
-  #archive-view > *,
-  #settings-view > * {
-    max-width: 1096px;
+  #archive-view > * {
+    max-width: 1480px;
+    margin-inline: auto;
+  }
+
+  #main-view > .section-heading {
+    margin-bottom: 10px;
+  }
+  #main-view > .filter-pills {
+    margin-bottom: 14px;
+  }
+  #main-view > .reminders-banner {
+    margin-bottom: 18px;
+  }
+  #main-view > #sync-warning,
+  #main-view > #cloud-sync-warning {
+    margin-bottom: 14px;
   }
 
   #detail-view > *,
   #form-view > *,
   #catalog-view > * {
-    max-width: 720px;
+    max-width: 780px;
+    margin-inline: auto;
   }
 
   /* Left navigation sidebar (reuses .tabbar) */
@@ -144,10 +167,15 @@
     align-items: center;
     gap: 10px;
     padding: 2px 10px 18px;
+    margin-bottom: 14px;
     font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.5px;
     color: var(--ink);
+  }
+
+  .phone-shell:has(#add-button:not(.hidden)) .sidebar-brand {
+    margin-bottom: 60px;
   }
 
   .sidebar-brand img {
@@ -204,14 +232,15 @@
     color: var(--muted);
   }
 
-  /* Primary desktop add button docked cleanly in the sidebar */
+  /* Primary desktop add button docked directly under the Subio brand */
   .fab,
   .fab.pos-left,
   .fab.pos-center {
     position: fixed;
+    top: 76px;
     left: 14px;
     right: auto;
-    bottom: 54px;
+    bottom: auto;
     transform: none;
     z-index: 25;
     width: 196px;
@@ -266,8 +295,60 @@
   }
 }
 
-/* Desktop 2-column settings grid */
+/* Desktop hero dashboard row + 2-column settings grid */
 @media (min-width: 1024px) and (min-height: 540px) {
+  .dashboard-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+    align-items: stretch;
+  }
+
+  .dashboard-hero .monthly-card {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 26px 18px;
+  }
+
+  .desktop-stats-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    align-content: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition:
+      border-color 0.16s,
+      box-shadow 0.16s;
+  }
+
+  .desktop-stat {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .desktop-stat span {
+    font-size: 12px;
+    color: var(--secondary-ink);
+  }
+
+  .desktop-stat strong {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
   #settings-view:not(.hidden) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -275,7 +356,8 @@
     align-items: start;
     align-content: start;
     gap: 16px;
-    max-width: 1160px;
+    max-width: 1544px;
+    margin-inline: auto;
   }
 
   #settings-view > .settings-group {
@@ -293,7 +375,7 @@
   #subscriptions-list,
   #archive-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
     align-items: start;
   }
 }
@@ -318,9 +400,26 @@
   }
 }
 
+/* 27-inch / widescreen 3-column subscription & archive grids */
+@media (min-width: 1440px) and (min-height: 540px) {
+  #subscriptions-list,
+  #archive-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* Widescreen 3-column settings grid */
+@media (min-width: 1500px) and (min-height: 540px) {
+  #settings-view:not(.hidden) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Fine-pointer desktop hover feedback */
 @media (hover: hover) and (pointer: fine) {
-  .subscription-card:hover {
+  .subscription-card:hover,
+  .desktop-stats-card:hover {
     border-color: #b7d6ec;
     box-shadow: 0 8px 22px rgba(24, 72, 112, 0.08);
   }
@@ -349,7 +448,8 @@
     border-color: #a7d4f2;
   }
 
-  html[data-theme='dark'] .subscription-card:hover {
+  html[data-theme='dark'] .subscription-card:hover,
+  html[data-theme='dark'] .desktop-stats-card:hover {
     border-color: #4f7391;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   }

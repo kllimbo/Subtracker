@@ -47,6 +47,16 @@ function bindUI() {
       openTotalBreakdown();
     }
   };
+  const desktopStats = $('#desktop-stats');
+  if (desktopStats) {
+    desktopStats.onclick = openTotalBreakdown;
+    desktopStats.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openTotalBreakdown();
+      }
+    };
+  }
   $$('.currency-switch button').forEach(
     (b) =>
       (b.onclick = () => {

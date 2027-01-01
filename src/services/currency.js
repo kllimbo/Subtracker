@@ -96,6 +96,21 @@ function renderTotal() {
     manual.onclick = openManualRateDialog;
     $('#rate-note').append(manual);
   }
+
+  const statsCard = $('#desktop-stats');
+  if (statsCard) {
+    const info = totalBreakdown(today);
+    const currency = model.preferences.currency;
+    $('#stat-remaining-label').textContent = translate('remaining_this_month');
+    $('#stat-remaining').textContent =
+      info.remainingThisMonth === null ? '—' : money(info.remainingThisMonth, currency);
+    $('#stat-yearly-label').textContent = translate('per_year');
+    $('#stat-yearly').textContent = info.yearly === null ? '—' : money(info.yearly, currency);
+    $('#stat-daily-label').textContent = translate('per_day');
+    $('#stat-daily').textContent = info.daily === null ? '—' : money(info.daily, currency);
+    $('#stat-count-label').textContent = translate('included_subscriptions');
+    $('#stat-count').textContent = String(info.includedCount);
+  }
 }
 
 let rateRequest = 0;
