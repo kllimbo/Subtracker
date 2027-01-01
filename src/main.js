@@ -16,4 +16,7 @@ bindPush();
 window.subioReady = startApp();
 initOffline();
 initConnections();
-document.querySelector('#release-version').textContent = 'v' + __VERSION__ + ' · ' + __BUILD_ID__;
+const versionText = 'v' + __VERSION__ + ' · ' + __BUILD_ID__;
+document.querySelector('#release-version').textContent = versionText;
+const sidebarVersion = document.querySelector('#sidebar-version');
+if (sidebarVersion) sidebarVersion.textContent = versionText;

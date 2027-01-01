@@ -119,6 +119,16 @@ function initNavigation() {
     (b) =>
       (b.onclick = () => {
         const tab = b.dataset.tab;
+        if (document.body.classList.contains('form-open') && screenState.formDirty) {
+          confirmDialog(
+            'Отменить изменения?',
+            'Введённые данные не сохранены и будут потеряны.',
+            'Выйти',
+            () => activateTab(tab),
+            'Продолжить',
+          );
+          return;
+        }
         if (screenState.tab !== tab) return activateTab(tab);
         if (!row.classList.contains('hidden')) return closeSearch();
         $('#' + tab + '-view').scrollTo({

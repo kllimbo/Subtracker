@@ -16,9 +16,11 @@ import { render, refreshVisibleData } from './render.js';
 import { applyTheme } from './theme.js';
 import { exportBackup, importBackup } from '../storage/backup.js';
 import { initAccountUI } from './account.js';
+import { initKeyboardShortcuts } from './keyboard.js';
 
 function bindUI() {
   initNavigation();
+  initKeyboardShortcuts();
   initAccountUI();
   $('#open-service-catalog').onclick = () => openServiceCatalog();
   $('#empty-add').onclick = () => openForm(null, { suggestedName: (screenState.query || '').trim() });
