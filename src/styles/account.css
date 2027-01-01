@@ -1,0 +1,228 @@
+#cloud-sync-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--due-soon);
+  background: var(--today-fill);
+  border-radius: 12px;
+  margin: 0 0 14px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#cloud-sync-warning.hidden {
+  display: none;
+}
+#cloud-sync-warning button {
+  flex: 0 0 auto;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 14px 12px;
+}
+.account-actions .outline-button,
+.account-actions .danger-button {
+  min-height: 36px;
+}
+.account-actions .danger-button {
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-status-badge {
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.account-status-badge.blue {
+  color: #0788d5;
+  background: #e9f6ff;
+}
+.account-status-badge.amber {
+  color: #9f5a00;
+  background: #fff4df;
+}
+.account-status-badge.red {
+  color: #b21b2f;
+  background: #fff0ef;
+}
+
+.account-dialog {
+  width: min(100%, 390px);
+  text-align: left;
+}
+.account-dialog h3,
+.account-dialog > p {
+  text-align: left;
+}
+.account-field {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475567;
+}
+.account-field input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #d7e0e8;
+  border-radius: 10px;
+  background: #f8fbfe;
+  color: var(--ink);
+  padding: 9px 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.account-error {
+  margin: 0 0 12px;
+  color: #c73732;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.account-error.hidden {
+  display: none;
+}
+.account-note {
+  margin: 0 0 12px;
+  color: #647386;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.account-link-button {
+  display: inline-block;
+  margin: 2px 0 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0a91d8;
+  font-size: 12px;
+  font-weight: 600;
+}
+.account-dialog .dialog-actions .confirm.primary {
+  background: #0a91d8;
+  color: #fff;
+}
+.account-dialog .dialog-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.account-choices {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.account-choice {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid #d7e0e8;
+  background: #f8fbfe;
+  color: var(--ink);
+}
+.account-choice b {
+  font-size: 13px;
+  font-weight: 700;
+}
+.account-choice small {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #647386;
+}
+.account-choice.danger {
+  border-color: #f4c6c4;
+  background: #fff6f6;
+}
+.account-choice:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.account-session-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.account-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e0e7ee;
+  border-radius: 12px;
+  background: #f8fbfe;
+}
+.account-session-copy {
+  min-width: 0;
+}
+.account-session-copy b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.account-session-copy small {
+  display: block;
+  font-size: 11px;
+  color: #647386;
+  margin-top: 2px;
+}
+
+html[data-theme='dark'] .account-status-badge.blue {
+  background: #173c54;
+  color: #91d5ff;
+}
+html[data-theme='dark'] .account-status-badge.amber {
+  background: #3a2e1a;
+  color: #f2bd74;
+}
+html[data-theme='dark'] .account-status-badge.red {
+  background: #432b2d;
+  color: #ffaaa4;
+}
+html[data-theme='dark'] .account-field {
+  color: #b6c3cf;
+}
+html[data-theme='dark'] .account-field input {
+  background: #22313e;
+  border-color: #465b6d;
+  color: #edf3f8;
+}
+html[data-theme='dark'] .account-error {
+  color: #ff9f99;
+}
+html[data-theme='dark'] .account-note,
+html[data-theme='dark'] .account-choice small,
+html[data-theme='dark'] .account-session-copy small {
+  color: #b6c3cf;
+}
+html[data-theme='dark'] .account-link-button {
+  color: #8bcfff;
+}
+html[data-theme='dark'] .account-choice,
+html[data-theme='dark'] .account-session-row {
+  background: #22313e;
+  border-color: #354756;
+  color: #edf3f8;
+}
+html[data-theme='dark'] .account-choice.danger {
+  background: #3b2628;
+  border-color: #6b3b3d;
+}
+html[data-theme='dark'] .account-dialog .dialog-actions .confirm.primary {
+  background: #1a8ed6;
+  color: #fff;
+}
