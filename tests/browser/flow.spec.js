@@ -160,3 +160,60 @@ test('Детализация месячной суммы на русском и 
   await p.click('#breakdown-close');
   await expect(dialog).toBeHidden();
 });
+
+test('Автоподстановка цикла 30/28 дней и календарного месяца из каталога', async ({ app: p }) => {
+  await p.click('#empty-add');
+  await p.fill('#f-name', 'Яндекс Плюс');
+  await p.locator('[data-suggest]').filter({ hasText: 'Яндекс Плюс' }).first().click();
+
+  await expect(p.locator('#f-period')).toHaveValue('other');
+  await expect(p.locator('#f-interval')).toHaveValue('30');
+  await expect(p.locator('#f-next')).toHaveValue('2027-02-14');
+  const hint = p.locator('#billing-cycle-hint');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('30 дней');
+  await expect(hint).toContainText('ориентировочно');
+
+  await p.click('[data-billing-action="calendar"]');
+  await expect(p.locator('#f-period')).toHaveValue('month');
+  await expect(p.locator('#f-next')).toHaveValue('2027-02-15');
+  await expect(hint).toContainText('Выбран календарный месяц');
+
+  await p.click('[data-billing-action="fixed"]');
+  await expect(p.locator('#f-period')).toHaveValue('other');
+  await expect(p.locator('#f-interval')).toHaveValue('30');
+  await expect(p.locator('#f-next')).toHaveValue('2027-02-14');
+
+  await p.fill('#f-price', '399');
+  await p.click('#save-sub');
+  const saved = await p.evaluate(async () => {
+    await writing;
+    return state.subscriptions[0];
+  });
+  expect(saved.period).toBe('other');
+  expect(saved.interval).toBe(30);
+
+  await p.click('#add-button');
+  await p.fill('#f-name', 'Иви');
+  await expect(p.locator('#f-period')).toHaveValue('other');
+  await expect(p.locator('#f-interval')).toHaveValue('28');
+  await expect(hint).toContainText('28 дней');
+
+  await p.fill('#f-name', 'Spotify');
+  await expect(p.locator('#f-period')).toHaveValue('month');
+  await expect(p.locator('#f-next')).toHaveValue('2027-02-15');
+  await expect(hint).toContainText('календарный месяц');
+  await p.click('#cancel-form');
+  await p.click('#dialog-root .confirm');
+
+  await p.click('[data-tab=settings]');
+  await p.selectOption('#language-mode', 'en');
+  await p.click('[data-tab=main]');
+  await p.click('#add-button');
+  await p.fill('#f-name', 'Yandex Plus');
+  await expect(p.locator('#f-period')).toHaveValue('other');
+  await expect(p.locator('#f-interval')).toHaveValue('30');
+  await expect(hint).toContainText('typically runs every 30 days');
+  await expect(hint).toContainText('approximate');
+  await expect(hint).toContainText('Use calendar month');
+});

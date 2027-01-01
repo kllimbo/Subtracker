@@ -173,6 +173,9 @@ html[data-theme='dark'] .check-option {
 html[data-theme='dark'] .form-hint {
   color: #9eafbd;
 }
+html[data-theme='dark'] .billing-cycle-action {
+  color: #8bcfff;
+}
 
 html[data-theme='dark'] .dialog,
 html[data-theme='dark'] .catalog-dialog,

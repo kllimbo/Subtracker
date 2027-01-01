@@ -2,7 +2,11 @@ vi.mock('../../src/ui/icons.js', () => ({ svgIcon: vi.fn() }));
 vi.mock('../../src/ui/cards.js', () => ({ bindOpen: vi.fn() }));
 import { test, expect, vi, afterEach, beforeEach } from 'vitest';
 import { initialData, model } from '../../src/core/state.js';
-import { subscriptionSearchRank } from '../../src/catalog/services.js';
+import {
+  subscriptionSearchRank,
+  findCatalogService,
+  catalogBillingRule,
+} from '../../src/catalog/services.js';
 import { processDateTransitions, normalizeBillingDays } from '../../src/subscriptions/transitions.js';
 import { compareSubscriptions, matchesFilter } from '../../src/ui/search.js';
 import { buildPushReminderJobs } from '../../src/services/push.js';
@@ -97,4 +101,25 @@ test('Отсев записей и ограничение горизонта', (
   expect(buildPushReminderJobs()).toEqual([]);
   model.user.subscriptions = [{ ...s, auto: true, alerts: [0] }];
   expect(buildPushReminderJobs()).toHaveLength(12);
+});
+test('Правила месячного цикла в каталоге', () => {
+  expect(catalogBillingRule(findCatalogService('Яндекс Плюс'))).toEqual({
+    kind: 'fixed',
+    days: 30,
+  });
+  expect(catalogBillingRule(findCatalogService('Иви'))).toEqual({ kind: 'fixed', days: 28 });
+  expect(catalogBillingRule(findCatalogService('Пакет от X5'))).toEqual({
+    kind: 'fixed',
+    days: 31,
+  });
+  expect(catalogBillingRule(findCatalogService('СберПрайм'))).toEqual({ kind: 'calendar' });
+  expect(catalogBillingRule(findCatalogService('Spotify'))).toEqual({ kind: 'calendar' });
+  expect(catalogBillingRule(findCatalogService('Okko'))).toEqual({ kind: 'varies' });
+  expect(catalogBillingRule(findCatalogService('Нейросеть Яндекс (Алиса Про)'))).toEqual({
+    kind: 'varies',
+  });
+  expect(catalogBillingRule(findCatalogService('MasterClass'))).toBeNull();
+  expect(catalogBillingRule(findCatalogService('VPN (общее)'))).toBeNull();
+  expect(catalogBillingRule({ id: 'custom-1', name: 'My Service', builtin: false })).toBeNull();
+  expect(catalogBillingRule(null)).toBeNull();
 });

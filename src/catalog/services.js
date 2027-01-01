@@ -198,6 +198,16 @@ function findArchivedMatch(name, url, excludeId) {
   );
 }
 
+function catalogBillingRule(service) {
+  if (!service || !service.builtin) return null;
+  if (Number.isInteger(service.monthlyDays) && service.monthlyDays >= 1) {
+    return { kind: 'fixed', days: service.monthlyDays };
+  }
+  if (service.billingHint === 'varies') return { kind: 'varies' };
+  if (service.billingHint === 'none') return null;
+  return { kind: 'calendar' };
+}
+
 export {
   serviceDomain,
   findCatalogForSubscription,
@@ -208,6 +218,7 @@ export {
   subscriptionSearchRank,
   findArchivedMatch,
   catalogEntries,
+  catalogBillingRule,
   serviceMatches,
   serviceSearchRank,
   displayServiceName,

@@ -10,7 +10,8 @@
     "ink": "#d27a00",
     "id": "яндекс плюс",
     "icon": "YandexPlus.jpg",
-    "iconAliases": ["яндексплюс"]
+    "iconAliases": ["яндексплюс"],
+    "monthlyDays": 30
   },
   {
     "name": "СберПрайм",
@@ -37,7 +38,8 @@
     "ink": "#3978dc",
     "id": "vk музыка",
     "icon": "VKMusic.jpg",
-    "iconAliases": ["vkмузыка"]
+    "iconAliases": ["vkмузыка"],
+    "monthlyDays": 30
   },
   {
     "name": "Звук",
@@ -63,7 +65,8 @@
     "ink": "#c67718",
     "id": "кинопоиск",
     "icon": "Kinopoisk.jpeg",
-    "iconAliases": ["кинопоиск"]
+    "iconAliases": ["кинопоиск"],
+    "monthlyDays": 30
   },
   {
     "name": "Okko",
@@ -76,7 +79,8 @@
     "ink": "#5758bd",
     "id": "okko",
     "icon": "Okko.jpg",
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "name": "Иви",
@@ -89,7 +93,8 @@
     "ink": "#d84d6e",
     "id": "иви",
     "icon": "IVI.jpg",
-    "iconAliases": ["иви"]
+    "iconAliases": ["иви"],
+    "monthlyDays": 28
   },
   {
     "name": "Wink",
@@ -102,7 +107,8 @@
     "ink": "#c84e6a",
     "id": "wink",
     "icon": "Wink.jpg",
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "name": "iCloud+",
@@ -244,7 +250,8 @@
     "logo": "VP",
     "searchAliases": ["впн"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "gazprom-bonus",
@@ -304,7 +311,8 @@
     "logo": "VK",
     "searchAliases": ["вк комбо"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "vk-capsule",
@@ -316,7 +324,8 @@
     "logo": "VK",
     "searchAliases": ["вк капсула"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "alfa-smart",
@@ -340,7 +349,8 @@
     "logo": "ВТ",
     "searchAliases": ["втб плюс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "halva-desyatka",
@@ -364,7 +374,8 @@
     "logo": "МЕ",
     "searchAliases": ["мегафон плюс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "beeline-upper",
@@ -376,7 +387,8 @@
     "logo": "БИ",
     "searchAliases": ["билайн аппер"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "tele2-mixx",
@@ -388,7 +400,8 @@
     "logo": "TE",
     "searchAliases": ["теле2 микс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "kion",
@@ -412,7 +425,8 @@
     "logo": "АМ",
     "searchAliases": ["амедиатека"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "viju",
@@ -424,7 +438,8 @@
     "logo": "VI",
     "searchAliases": ["вижу"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "smotreshka",
@@ -436,7 +451,8 @@
     "logo": "СМ",
     "searchAliases": ["смотрешка"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "tricolor-kino-tv",
@@ -448,7 +464,8 @@
     "logo": "ТР",
     "searchAliases": ["триколор кино тв"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "24tv",
@@ -460,7 +477,8 @@
     "logo": "24",
     "searchAliases": ["24 тв"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "alice-pro",
@@ -472,7 +490,8 @@
     "logo": "НЕ",
     "searchAliases": ["алиса про"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "x5-package",
@@ -484,7 +503,8 @@
     "logo": "ПА",
     "searchAliases": ["пакет х5"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 31
   },
   {
     "id": "wb-club",
@@ -496,7 +516,8 @@
     "logo": "WB",
     "searchAliases": ["вб клуб вайлдберриз"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "magnit-plus-premium",
@@ -508,7 +529,8 @@
     "logo": "МА",
     "searchAliases": ["магнит плюс премиум"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "lenta-pro",
@@ -520,7 +542,8 @@
     "logo": "ЛЕ",
     "searchAliases": ["лента про"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "yandex-food-plus",
@@ -532,7 +555,8 @@
     "logo": "ЯН",
     "searchAliases": ["яндекс еда плюс"],
     "localIconFirst": false,
-    "iconAliases": ["яндексфудплюс"]
+    "iconAliases": ["яндексфудплюс"],
+    "monthlyDays": 30
   },
   {
     "id": "kuper-prime",
@@ -556,7 +580,8 @@
     "logo": "СА",
     "searchAliases": ["самокат плюс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "vkusvill-subscription",
@@ -568,7 +593,8 @@
     "logo": "ВК",
     "searchAliases": ["вкусвилл подписка"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 31
   },
   {
     "id": "golden-apple-bonus",
@@ -580,7 +606,8 @@
     "logo": "ЗО",
     "searchAliases": ["золотое яблоко бонус"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "letual-club",
@@ -592,7 +619,8 @@
     "logo": "ЛЭ",
     "searchAliases": ["летуаль клуб"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "detskiy-mir-plus",
@@ -604,7 +632,8 @@
     "logo": "ДЕ",
     "searchAliases": ["детский мир плюс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "sportmaster-club",
@@ -616,7 +645,8 @@
     "logo": "СП",
     "searchAliases": ["спортмастер клуб"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "mts-music",
@@ -628,7 +658,8 @@
     "logo": "МТ",
     "searchAliases": ["мтс музыка"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "stroki",
@@ -640,7 +671,8 @@
     "logo": "СТ",
     "searchAliases": ["строки"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "mybook",
@@ -652,7 +684,8 @@
     "logo": "MY",
     "searchAliases": ["майбук"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "smart-reading",
@@ -664,7 +697,8 @@
     "logo": "SM",
     "searchAliases": ["смарт ридинг"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "mail-cloud",
@@ -676,7 +710,8 @@
     "logo": "ОБ",
     "searchAliases": ["облако мейл ру"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "sberdisk",
@@ -700,7 +735,8 @@
     "logo": "МТ",
     "searchAliases": ["мтс вторая память"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "kaspersky-standard",
@@ -712,7 +748,8 @@
     "logo": "KA",
     "searchAliases": ["касперский стандарт"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "kaspersky-plus",
@@ -724,7 +761,8 @@
     "logo": "KA",
     "searchAliases": ["касперский плюс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "kaspersky-premium",
@@ -736,7 +774,8 @@
     "logo": "KA",
     "searchAliases": ["касперский премиум"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "dr-web",
@@ -748,7 +787,8 @@
     "logo": "DR",
     "searchAliases": ["доктор веб"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "kontur-elba",
@@ -760,7 +800,8 @@
     "logo": "КО",
     "searchAliases": ["контур эльба"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "moysklad",
@@ -808,7 +849,8 @@
     "logo": "AM",
     "searchAliases": ["амо срм"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "tilda",
@@ -820,7 +862,8 @@
     "logo": "ТИ",
     "searchAliases": ["тильда"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "heygen",
@@ -904,7 +947,8 @@
     "logo": "PA",
     "searchAliases": ["патреон"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "boosty",
@@ -916,7 +960,8 @@
     "logo": "BO",
     "searchAliases": ["бусти"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "vk-donut",
@@ -928,7 +973,8 @@
     "logo": "VK",
     "searchAliases": ["вк донат"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "yandex-plus-gaming",
@@ -940,7 +986,8 @@
     "logo": "ЯН",
     "searchAliases": ["игромир"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "mts-fog-play",
@@ -952,7 +999,8 @@
     "logo": "MT",
     "searchAliases": ["мтс фог плей"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "skillbox",
@@ -964,7 +1012,8 @@
     "logo": "SK",
     "searchAliases": ["скиллбокс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "apple-tv-plus",
@@ -1036,7 +1085,8 @@
     "logo": "CR",
     "searchAliases": ["кранчиролл"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "mubi",
@@ -1048,7 +1098,8 @@
     "logo": "MU",
     "searchAliases": ["муби"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "start",
@@ -1060,7 +1111,8 @@
     "logo": "ST",
     "searchAliases": ["старт"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "premier",
@@ -1084,7 +1136,8 @@
     "logo": "ЯН",
     "searchAliases": ["яндекс музыка"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "tidal",
@@ -1096,7 +1149,8 @@
     "logo": "TI",
     "searchAliases": ["тайдал"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "qobuz",
@@ -1144,7 +1198,8 @@
     "logo": "ЯН",
     "searchAliases": ["яндекс книги"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "litres",
@@ -1156,7 +1211,8 @@
     "logo": "ЛИ",
     "searchAliases": ["литрес"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "adobe-creative-cloud",
@@ -1228,7 +1284,8 @@
     "logo": "JE",
     "searchAliases": ["джетбрейнс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "github-copilot",
@@ -1240,7 +1297,8 @@
     "logo": "GI",
     "searchAliases": ["гитхаб копилот"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "envato-elements",
@@ -1324,7 +1382,8 @@
     "logo": "CO",
     "searchAliases": ["корел дро"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "midjourney",
@@ -1480,7 +1539,8 @@
     "logo": "NI",
     "searchAliases": ["нинтендо свитч онлайн"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "apple-arcade",
@@ -1552,7 +1612,8 @@
     "logo": "FI",
     "searchAliases": ["финал фэнтези 14"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "eve-online",
@@ -1564,7 +1625,8 @@
     "logo": "EV",
     "searchAliases": ["ив онлайн"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "geforce-now",
@@ -1588,7 +1650,8 @@
     "logo": "VK",
     "searchAliases": ["вк плей клауд"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "1password",
@@ -1612,7 +1675,8 @@
     "logo": "DA",
     "searchAliases": ["дэшлейн"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "nordvpn",
@@ -1696,7 +1760,8 @@
     "logo": "TH",
     "searchAliases": ["нью йорк таймс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 28
   },
   {
     "id": "wall-street-journal",
@@ -1708,7 +1773,8 @@
     "logo": "TH",
     "searchAliases": ["уолл стрит джорнал"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 28
   },
   {
     "id": "bloomberg",
@@ -1732,7 +1798,8 @@
     "logo": "TH",
     "searchAliases": ["экономист"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 28
   },
   {
     "id": "financial-times",
@@ -1756,7 +1823,8 @@
     "logo": "MA",
     "searchAliases": ["мастеркласс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "coursera",
@@ -1768,7 +1836,8 @@
     "logo": "CO",
     "searchAliases": ["курсера"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "linkedin-learning",
@@ -1792,7 +1861,8 @@
     "logo": "SK",
     "searchAliases": ["скилшер"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "duolingo",
@@ -1816,7 +1886,8 @@
     "logo": "ЯН",
     "searchAliases": ["яндекс практикум"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "rbc-pro",
@@ -1828,7 +1899,8 @@
     "logo": "РБ",
     "searchAliases": ["рбк про"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "t-j",
@@ -1840,7 +1912,8 @@
     "logo": "Т-",
     "searchAliases": ["тж тинькофф журнал"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "none"
   },
   {
     "id": "whoop",
@@ -1852,7 +1925,8 @@
     "logo": "WH",
     "searchAliases": ["вуп"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "oura",
@@ -1912,7 +1986,8 @@
     "logo": "HE",
     "searchAliases": ["хедспейс"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "calm",
@@ -1960,7 +2035,8 @@
     "logo": "OZ",
     "searchAliases": ["озон премиум"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "monthlyDays": 30
   },
   {
     "id": "telegram",
@@ -1972,7 +2048,8 @@
     "logo": "TE",
     "searchAliases": ["телеграм"],
     "localIconFirst": false,
-    "iconAliases": []
+    "iconAliases": [],
+    "billingHint": "varies"
   },
   {
     "id": "discord",

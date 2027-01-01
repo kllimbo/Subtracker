@@ -17,6 +17,7 @@ import {
   subscriptionName,
   findArchivedMatch,
   catalogEntries,
+  catalogBillingRule,
   serviceMatches,
   serviceSearchRank,
   displayServiceName,
@@ -34,7 +35,7 @@ import { save } from '../storage/persistence.js';
 
 import { allowUndo, changeRecord } from '../subscriptions/actions.js';
 import { returnToPreviousView } from './navigation.js';
-import { money, periodLabel } from '../locales/format.js';
+import { appLanguage, money, periodLabel, plural } from '../locales/format.js';
 
 function openForm(existing, options = {}) {
   const restoring = !!options.restoring;
@@ -182,7 +183,7 @@ function openForm(existing, options = {}) {
     '" value="' +
     esc(s.comment || '') +
     '"></div>' +
-    '</div><p class="form-hint" id="auto-hint">' +
+    '</div><p class="form-hint billing-cycle-hint hidden" id="billing-cycle-hint"></p><p class="form-hint" id="auto-hint">' +
     translate('automatic_date_changes_only_update_the_schedule_in') +
     '</p><p class="form-hint hidden" id="one-time-hint">' +
     translate('one_twelfth_of_the_payment_counts_each_month') +
@@ -210,6 +211,124 @@ function openForm(existing, options = {}) {
     translate('save_subscription') +
     '</button>';
 
+  let dateEdited = false;
+  let periodEdited = false;
+  let autoAppliedRule = false;
+  let prefersCalendar = false;
+  let serviceChanged = false;
+  let previousPeriod = s.period;
+
+  const matchedCatalogService = () =>
+    (selectedCatalogId && catalogEntries().find((c) => c.id === selectedCatalogId)) ||
+    findCatalogService(nameInput.value);
+
+  const updateBillingHint = () => {
+    const hint = $('#billing-cycle-hint');
+    if (!hint) return;
+    const status = $('#f-status').value;
+    const limited = status === 'trial' || status === 'cancelled';
+    if (limited) {
+      hint.classList.add('hidden');
+      hint.replaceChildren();
+      return;
+    }
+    const match = matchedCatalogService();
+    const rule = catalogBillingRule(match);
+    const period = $('#f-period').value;
+    if (!rule || (period !== 'month' && period !== 'other')) {
+      hint.classList.add('hidden');
+      hint.replaceChildren();
+      return;
+    }
+    if (rule.kind === 'calendar' && (period !== 'month' || (existing && !serviceChanged))) {
+      hint.classList.add('hidden');
+      hint.replaceChildren();
+      return;
+    }
+    const name = displayServiceName(match);
+    let text;
+    let action = null;
+    if (rule.kind === 'fixed') {
+      const days = rule.days;
+      const unit =
+        appLanguage() === 'en' ? (days === 1 ? 'day' : 'days') : plural(days, ['день', 'дня', 'дней']);
+      if (period === 'other' && Number($('#f-interval').value) === days) {
+        text = translate('billing_hint_fixed', { name, days, unit });
+        action = { kind: 'calendar', label: translate('billing_switch_calendar') };
+      } else if (period === 'month') {
+        text = translate('billing_hint_fixed_calendar_selected', { name, days, unit });
+        action = { kind: 'fixed', days, label: translate('billing_switch_days', { days }) };
+      } else {
+        text = translate('billing_hint_fixed_other_selected', { name, days, unit });
+        action = { kind: 'fixed', days, label: translate('billing_switch_days', { days }) };
+      }
+    } else if (rule.kind === 'calendar') {
+      text = translate('billing_hint_calendar', { name });
+    } else {
+      text = translate('billing_hint_varies', { name });
+    }
+    hint.innerHTML =
+      esc(text) +
+      (action
+        ? `<button type="button" class="billing-cycle-action" data-billing-action="${action.kind}">${esc(action.label)}</button>`
+        : '');
+    hint.classList.remove('hidden');
+    hint.querySelector('[data-billing-action]')?.addEventListener('click', () => {
+      if (action.kind === 'calendar') {
+        prefersCalendar = true;
+        periodEdited = true;
+        autoAppliedRule = false;
+        serviceChanged = true;
+        screenState.formDirty = true;
+        $('#f-period').value = 'month';
+        previousPeriod = 'month';
+        if (!existing && !dateEdited) {
+          const calculated = advanceDate(iso(0), { period: 'month' });
+          $('#f-next').value = calculated;
+          if ($('#f-status').value === 'trial') $('#f-trial-end').value = calculated;
+          if ($('#f-status').value === 'cancelled') $('#f-end').value = calculated;
+        }
+      } else {
+        prefersCalendar = false;
+        periodEdited = true;
+        autoAppliedRule = false;
+        serviceChanged = true;
+        screenState.formDirty = true;
+        $('#f-period').value = 'other';
+        $('#f-interval').value = String(action.days);
+        previousPeriod = 'other';
+        if (!existing && !dateEdited) {
+          const calculated = advanceDate(iso(0), { period: 'other', interval: action.days });
+          $('#f-next').value = calculated;
+          if ($('#f-status').value === 'trial') $('#f-trial-end').value = calculated;
+          if ($('#f-status').value === 'cancelled') $('#f-end').value = calculated;
+        }
+      }
+      updateStatusFields();
+    });
+  };
+
+  const applyCatalogPreset = (match) => {
+    if (existing || (periodEdited && !autoAppliedRule)) return;
+    const rule = catalogBillingRule(match);
+    if (rule?.kind === 'fixed' && ($('#f-period').value === 'month' || autoAppliedRule)) {
+      $('#f-period').value = 'other';
+      $('#f-interval').value = String(rule.days);
+      previousPeriod = 'other';
+      autoAppliedRule = true;
+      if (!dateEdited) {
+        $('#f-next').value = advanceDate(iso(0), { period: 'other', interval: rule.days });
+      }
+    } else if (autoAppliedRule) {
+      $('#f-period').value = 'month';
+      previousPeriod = 'month';
+      autoAppliedRule = false;
+      if (!dateEdited) {
+        $('#f-next').value = advanceDate(iso(0), { period: 'month' });
+      }
+    }
+  };
+
   const updateStatusFields = () => {
     const status = $('#f-status').value,
       trial = status === 'trial',
@@ -235,6 +354,7 @@ function openForm(existing, options = {}) {
       $('#f-trial-end').value = $('#f-next').value || advanceDate(iso(0), s);
     if (cancelled && !$('#f-end').value)
       $('#f-end').value = $('#f-next').value || advanceDate(iso(0), s);
+    updateBillingHint();
   };
 
   formView.oninput = formView.onchange = () => {
@@ -309,6 +429,10 @@ function openForm(existing, options = {}) {
           autoFilledUrl = !!c.url;
           selectedCatalogId = c.id;
           screenState.formDirty = true;
+          serviceChanged = true;
+          prefersCalendar = false;
+          applyCatalogPreset(c);
+          updateStatusFields();
           showSuggestions(c.name, false);
           translateSubtree(suggestionHost);
         }),
@@ -479,24 +603,52 @@ function openForm(existing, options = {}) {
 
   $('#cancel-form').onclick = returnToPreviousView;
   $('#f-period').onchange = () => {
+    serviceChanged = true;
+    const selected = $('#f-period').value;
+    const rule = catalogBillingRule(matchedCatalogService());
+    if (
+      selected === 'month' &&
+      rule?.kind === 'fixed' &&
+      previousPeriod !== 'other' &&
+      !prefersCalendar
+    ) {
+      $('#f-period').value = 'other';
+      $('#f-interval').value = String(rule.days);
+      autoAppliedRule = true;
+      periodEdited = false;
+      previousPeriod = 'other';
+    } else {
+      if (selected === 'month' && previousPeriod === 'other' && rule?.kind === 'fixed') {
+        prefersCalendar = true;
+      }
+      periodEdited = true;
+      autoAppliedRule = false;
+      previousPeriod = selected;
+    }
     const isNew = !existing;
     if (isNew && !dateEdited) {
-      const rule = { period: $('#f-period').value, interval: Number($('#f-interval').value) || 30 };
-      const calculated = advanceDate(iso(0), rule);
+      const ruleForDate = {
+        period: $('#f-period').value,
+        interval: Number($('#f-interval').value) || 30,
+      };
+      const calculated = advanceDate(iso(0), ruleForDate);
       $('#f-next').value = calculated;
       if ($('#f-status').value === 'trial') $('#f-trial-end').value = calculated;
       if ($('#f-status').value === 'cancelled') $('#f-end').value = calculated;
     }
     updateStatusFields();
   };
-  let dateEdited = false;
   $('#f-next').oninput = () => {
     dateEdited = true;
   };
   $('#f-interval').oninput = () => {
+    periodEdited = true;
+    autoAppliedRule = false;
+    serviceChanged = true;
     const interval = $('#f-interval').value;
     if (!existing && !dateEdited && validInterval(interval))
       $('#f-next').value = advanceDate(iso(0), { period: 'other', interval });
+    updateBillingHint();
   };
   $('#f-status').onchange = updateStatusFields;
   $('#f-trial-end').onchange = () => {
@@ -522,6 +674,10 @@ function openForm(existing, options = {}) {
       urlInput.value = '';
       autoFilledUrl = false;
     }
+    serviceChanged = true;
+    prefersCalendar = false;
+    applyCatalogPreset(match);
+    updateStatusFields();
     showSuggestions(nameInput.value);
   };
   nameInput.onfocus = () => showSuggestions(nameInput.value);

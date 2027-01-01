@@ -94,7 +94,7 @@ function translateText(value, language = appLanguage()) {
 
 function translateSubtree(root = document.body) {
   const skip =
-    '.card-title,.card-comment,.detail-brand h2,.trash-info,.detail-comment,.dialog [data-user-text],.detail-link,.catalog-service-copy b,.suggestion b,.archive-match b,.reminder-item-name,#rate-note,#settings-rate,#subscriptions-list,#archive-list';
+    '.card-title,.card-comment,.detail-brand h2,.trash-info,.detail-comment,.dialog [data-user-text],.detail-link,.catalog-service-copy b,.suggestion b,.archive-match b,.reminder-item-name,#billing-cycle-hint,#rate-note,#settings-rate,#subscriptions-list,#archive-list';
   const visitText = (node) => {
     const parent = node.parentElement;
     if (parent?.closest(skip)) return;

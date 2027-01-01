@@ -468,5 +468,12 @@
   "account_err_invalid_token": "The link or token is invalid or expired",
   "account_err_rate_limited": "Too many attempts. Try again later.",
   "account_err_network": "Cannot reach the server. Check your connection.",
-  "account_err_generic": "Could not complete the account operation."
+  "account_err_generic": "Could not complete the account operation.",
+  "billing_hint_fixed": "For “{name}”, billing typically runs every {days} {unit} — this interval is approximate. Exact dates depend on your plan and payment method (App Store and Google Play usually use a calendar month).",
+  "billing_hint_fixed_calendar_selected": "Calendar month selected. Direct billing for “{name}” typically runs every {days} {unit} — check your plan terms.",
+  "billing_hint_fixed_other_selected": "Custom interval selected. Direct billing for “{name}” typically runs every {days} {unit} — check your plan terms.",
+  "billing_hint_calendar": "For “{name}”, billing typically follows a calendar month (on the same date). This is approximate and may vary by plan or payment method.",
+  "billing_hint_varies": "For “{name}”, billing may follow a calendar month or a fixed day cycle depending on your plan and payment method. Choose Other to set a custom day interval if needed.",
+  "billing_switch_calendar": "Use calendar month",
+  "billing_switch_days": "Switch to {days} days"
 }
